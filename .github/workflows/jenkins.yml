@@ -1,0 +1,41 @@
+name: Jenkins Events build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Jenkinsfile', 'ci/**', '.github/workflows/jenkins.yml']
+permissions:
+  contents: read
+jobs:
+  jenkins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare cluster tools
+        run: |
+          if ! command -v kind >/dev/null; then
+            go install sigs.k8s.io/kind@v0.30.0
+            echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          fi
+          kubectl version --client
+          docker compose version
+      - name: Start Jenkins and wait for the Pipeline job
+        run: bash ci/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jenkins-evidence
+          path: |
+            results/jenkins.log
+            results/result.txt
+            results/pipeline.log
