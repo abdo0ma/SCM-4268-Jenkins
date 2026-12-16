@@ -9,7 +9,7 @@ def job = instance.createProject(WorkflowJob, 'SCM-4268')
 def source = new File(System.getenv('SOURCE_DIR'), 'Jenkinsfile').getText('UTF-8')
 job.definition = new CpsFlowDefinition(source, true)
 job.save()
-def task = job.scheduleBuild2(0, new Cause.UserIdCause())
+def task = job.scheduleBuild2(0, new hudson.model.CauseAction(new Cause.UserIdCause()))
 Thread.start {
     def out = new File(System.getenv('SOURCE_DIR'), 'results')
     try {

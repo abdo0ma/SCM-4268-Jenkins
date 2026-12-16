@@ -18,9 +18,11 @@ docker cp "$container:/usr/share/jenkins/ref/plugins" "$JENKINS_HOME/plugins"
 java -Djenkins.install.runSetupWizard=false -jar "$JENKINS_HOME/jenkins.war" --httpPort=-1 >results/controller.log 2>&1 &
 server=$!
 for i in {1..480}; do
+  if grep -q "Failed to run script" results/controller.log; then tail -100 results/controller.log; exit 1; fi
   if [[ -s results/result.txt ]]; then break; fi
   if ! kill -0 "$server"; then break; fi
-  if (( i % 12 == 0 )); then tail -4 results/controller.log; fi
+  if (( i == 15 )) && [[ ! -e "$JENKINS_HOME/jobs/SCM-4268/builds/1" ]]; then tail -150 results/controller.log; exit 1; fi
+  if (( i % 6 == 0 )); then tail -5 "$JENKINS_HOME/jobs/SCM-4268/builds/1/log" || true; fi
   sleep 5
 done
 if [[ ! -s results/result.txt ]]; then tail -100 results/controller.log; exit 1; fi
