@@ -1,0 +1,344 @@
+SCM-4268 | Wed Dec 16 16:33:10 UTC 2026 | 74d6ad42e6f52b916106c070b19e6c2fb8ca4e9c
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /tmp/tmp.nCIgkiYmvg/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.nCIgkiYmvg
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+test_system.py::test_crud_live_socket_soap_and_roles WS {'error': 'Expected subscribe and resource_id'}
+WS {'error': 'Unknown event'}
+WS {'event_type': 'subscribed', 'resource_id': '4268-R1', 'remaining': 4288}
+WS {'transaction_id': 'd83f8b8d043a427ba0cbf2ca04feb0d1', 'resource_id': '4268-R1', 'event_type': 'created', 'remaining': 4287}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4287</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': 'd83f8b8d043a427ba0cbf2ca04feb0d1', 'resource_id': '4268-R1', 'event_type': 'updated', 'remaining': 4285}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4285</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': 'd83f8b8d043a427ba0cbf2ca04feb0d1', 'resource_id': '4268-R1', 'event_type': 'cancelled', 'remaining': 4288}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4288</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Invalid resource or request</faultstring></s:Fault></s:Body></s:Envelope>
+REST POST 201 GET 200 PUT 200 DELETE 204 | user PUT/DELETE 403 | invalid PUT 422
+PASSED
+test_system.py::test_jwt_rest_and_handshake missing REST 401 WS 403
+malformed REST 401 WS 403
+signature REST 401 WS 403
+exp REST 401 WS 403
+iss REST 401 WS 403
+aud REST 401 WS 403
+PASSED
+test_system.py::test_boundaries_failed_moves_and_outage[pair0] Insufficient seats 409, failed transfer unchanged, offline writes 503, ledger retained
+PASSED
+test_system.py::test_grpc_concurrent_last_seat_and_duplicate_release PASSED
+
+============================== 4 passed in 2.14s ===============================
+Preparing both images at v1-74d6ad42e6f5
+/usr/bin/docker
+#1 [internal] load local bake definitions
+#1 reading from stdin 655B done
+#1 DONE 0.0s
+
+#2 [booking internal] load build definition from Dockerfile.booking
+#2 transferring dockerfile: 433B done
+#2 DONE 0.0s
+
+#3 [capacity internal] load build definition from Dockerfile.capacity
+#3 transferring dockerfile: 388B done
+#3 DONE 0.0s
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [capacity internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.3s
+
+#6 [capacity internal] load .dockerignore
+#6 transferring context: 127B done
+#6 DONE 0.0s
+
+#7 [capacity internal] load build context
+#7 transferring context: 10.62kB done
+#7 DONE 0.0s
+
+#8 [booking internal] load build context
+#8 transferring context: 17.18kB done
+#8 DONE 0.0s
+
+#9 [capacity 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 7.34MB / 12.12MB 0.1s
+#9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+#9 sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 10.37kB / 10.37kB done
+#9 sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217 1.75kB / 1.75kB done
+#9 sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6 5.66kB / 5.66kB done
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 8.39MB / 29.84MB 0.1s
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+#9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+#9 sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 10.37kB / 10.37kB done
+#9 sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217 1.75kB / 1.75kB done
+#9 sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6 5.66kB / 5.66kB done
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 18.87MB / 29.84MB 0.2s
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 28.31MB / 29.84MB 0.3s
+#9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s done
+#9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+#9 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.0s done
+#9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.1s
+#9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+#9 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+#9 DONE 1.3s
+
+#10 [capacity 2/6] WORKDIR /app
+#10 DONE 0.2s
+
+#11 [booking 3/6] COPY requirements.txt .
+#11 DONE 0.0s
+
+#12 [capacity 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#12 0.979 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 1))
+#12 0.994   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#12 1.006 Collecting anyio==4.16.0 (from -r requirements.txt (line 2))
+#12 1.009   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#12 1.020 Collecting certifi==2026.11.20 (from -r requirements.txt (line 3))
+#12 1.024   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#12 1.033 Collecting click==8.5.1 (from -r requirements.txt (line 4))
+#12 1.036   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#12 1.042 Collecting defusedxml==0.7.1 (from -r requirements.txt (line 5))
+#12 1.045   Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+#12 1.082 Collecting fastapi==0.115.12 (from -r requirements.txt (line 6))
+#12 1.086   Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+#12 1.393 Collecting grpcio==1.86.1 (from -r requirements.txt (line 7))
+#12 1.401   Downloading grpcio-1.86.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+#12 1.714 Collecting grpcio-tools==1.71.0 (from -r requirements.txt (line 8))
+#12 1.719   Downloading grpcio_tools-1.71.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.3 kB)
+#12 1.725 Collecting h11==0.16.0 (from -r requirements.txt (line 9))
+#12 1.729   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#12 1.737 Collecting httpcore==1.0.9 (from -r requirements.txt (line 10))
+#12 1.741   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#12 1.752 Collecting httpx==0.28.1 (from -r requirements.txt (line 11))
+#12 1.755   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#12 1.764 Collecting idna==3.22 (from -r requirements.txt (line 12))
+#12 1.766   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#12 1.772 Collecting iniconfig==2.3.1 (from -r requirements.txt (line 13))
+#12 1.774   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#12 1.783 Collecting packaging==26.4 (from -r requirements.txt (line 14))
+#12 1.786   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#12 1.793 Collecting pluggy==1.7.0 (from -r requirements.txt (line 15))
+#12 1.796   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#12 1.876 Collecting protobuf==5.29.6 (from -r requirements.txt (line 16))
+#12 1.879   Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+#12 1.938 Collecting pydantic==2.14.4 (from -r requirements.txt (line 17))
+#12 1.942   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#12 2.352 Collecting pydantic_core==2.50.5 (from -r requirements.txt (line 18))
+#12 2.355   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#12 2.364 Collecting PyJWT==2.10.1 (from -r requirements.txt (line 19))
+#12 2.368   Downloading PyJWT-2.10.1-py3-none-any.whl.metadata (4.0 kB)
+#12 2.413 Collecting pytest==8.3.5 (from -r requirements.txt (line 20))
+#12 2.417   Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+#12 2.479 Collecting setuptools==84.2.1 (from -r requirements.txt (line 21))
+#12 2.483   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+#12 2.505 Collecting starlette==0.46.2 (from -r requirements.txt (line 22))
+#12 2.509   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#12 2.515 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 23))
+#12 2.518   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#12 2.528 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 24))
+#12 2.531   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#12 2.549 Collecting uvicorn==0.34.2 (from -r requirements.txt (line 25))
+#12 2.553   Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+#12 2.621 Collecting websockets==15.0.1 (from -r requirements.txt (line 26))
+#12 2.625   Downloading websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+#12 2.704 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#12 2.707 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#12 2.710 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#12 2.715 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#12 2.718 Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+#12 2.721 Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+#12 2.724 Downloading grpcio-1.86.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+#12 2.741    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 494.3 MB/s eta 0:00:00
+#12 2.748 Downloading grpcio_tools-1.71.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.5 MB)
+#12 2.756    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 361.8 MB/s eta 0:00:00
+#12 2.760 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#12 2.763 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#12 2.767 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#12 2.770 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#12 2.773 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#12 2.777 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#12 2.780 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#12 2.783 Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+#12 2.787 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#12 2.791 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#12 2.796    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 765.6 MB/s eta 0:00:00
+#12 2.799 Downloading PyJWT-2.10.1-py3-none-any.whl (22 kB)
+#12 2.802 Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
+#12 2.807 Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+#12 2.809    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 875.0 MB/s eta 0:00:00
+#12 2.812 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#12 2.815 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#12 2.818 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#12 2.821 Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+#12 2.824 Downloading websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (182 kB)
+#12 2.881 Installing collected packages: websockets, typing_extensions, setuptools, PyJWT, protobuf, pluggy, packaging, iniconfig, idna, h11, defusedxml, click, certifi, annotated-types, uvicorn, typing-inspection, pytest, pydantic_core, httpcore, grpcio, anyio, starlette, pydantic, httpx, grpcio-tools, fastapi
+#12 4.426 Successfully installed PyJWT-2.10.1 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 defusedxml-0.7.1 fastapi-0.115.12 grpcio-1.86.1 grpcio-tools-1.71.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.22 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 protobuf-5.29.6 pydantic-2.14.4 pydantic_core-2.50.5 pytest-8.3.5 setuptools-84.2.1 starlette-0.46.2 typing-inspection-0.4.5 typing_extensions-4.16.0 uvicorn-0.34.2 websockets-15.0.1
+#12 4.426 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 4.466 
+#12 4.466 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#12 4.466 [notice] To update, run: pip install --upgrade pip
+#12 DONE 4.6s
+
+#13 [booking 5/6] COPY assignment-config.json settings.py capacity_pb2.py capacity_pb2_grpc.py ./
+#13 DONE 0.0s
+
+#14 [capacity 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#14 CACHED
+
+#15 [capacity 5/6] COPY assignment-config.json settings.py capacity_pb2.py capacity_pb2_grpc.py ./
+#15 CACHED
+
+#16 [capacity 3/6] COPY requirements.txt .
+#16 CACHED
+
+#17 [capacity 6/6] COPY capacity.py ./
+#17 DONE 0.0s
+
+#18 [booking 6/6] COPY booking.py auth.py availability.wsdl ./
+#18 DONE 0.0s
+
+#19 [booking] exporting to image
+#19 exporting layers
+#19 exporting layers 0.2s done
+#19 writing image sha256:6fac499236be7d85f9d6d24aabf441964e61d8dc8ac6ba0200edf8ad3fd4a8f9 done
+#19 naming to docker.io/library/scm-4268-booking:v1-74d6ad42e6f5 done
+#19 DONE 0.2s
+
+#20 [capacity] exporting to image
+#20 exporting layers 0.2s done
+#20 writing image sha256:018331900d02876c25d2bf40c846000560cd6a55b765a10c6f0b23d20b1b7684 done
+#20 naming to docker.io/library/scm-4268-capacity:v1-74d6ad42e6f5 done
+#20 DONE 0.2s
+
+#21 [booking] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#22 [capacity] resolving provenance for metadata file
+#22 DONE 0.0s
+ booking  Built
+ capacity  Built
+ Network tickets4268-2611_default  Creating
+ Network tickets4268-2611_default  Created
+ Container tickets4268-2611-capacity-1  Creating
+ Container tickets4268-2611-capacity-1  Created
+ Container tickets4268-2611-booking-1  Creating
+ Container tickets4268-2611-booking-1  Created
+ Container tickets4268-2611-capacity-1  Starting
+ Container tickets4268-2611-capacity-1  Started
+ Container tickets4268-2611-booking-1  Starting
+ Container tickets4268-2611-booking-1  Started
+Compose integration
+curl: (56) Recv failure: Connection reset by peer
+WS {'error': 'Expected subscribe and resource_id'}
+WS {'error': 'Unknown event'}
+WS {'event_type': 'subscribed', 'resource_id': '4268-R1', 'remaining': 4288}
+WS {'transaction_id': '984565d4309d4a9ba696db00d4e4ca0f', 'resource_id': '4268-R1', 'event_type': 'created', 'remaining': 4287}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4287</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': '984565d4309d4a9ba696db00d4e4ca0f', 'resource_id': '4268-R1', 'event_type': 'updated', 'remaining': 4285}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4285</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': '984565d4309d4a9ba696db00d4e4ca0f', 'resource_id': '4268-R1', 'event_type': 'cancelled', 'remaining': 4288}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4288</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Invalid resource or request</faultstring></s:Fault></s:Body></s:Envelope>
+REST POST 201 GET 200 PUT 200 DELETE 204 | user PUT/DELETE 403 | invalid PUT 422
+ Container tickets4268-2611-booking-1  Stopping
+ Container tickets4268-2611-booking-1  Stopped
+ Container tickets4268-2611-booking-1  Removing
+ Container tickets4268-2611-booking-1  Removed
+ Container tickets4268-2611-capacity-1  Stopping
+ Container tickets4268-2611-capacity-1  Stopped
+ Container tickets4268-2611-capacity-1  Removing
+ Container tickets4268-2611-capacity-1  Removed
+ Network tickets4268-2611_default  Removing
+ Network tickets4268-2611_default  Removed
+No kind clusters found.
+Creating cluster "scm-4268" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-scm-4268"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-scm-4268
+
+Thanks for using kind! 😊
+Image: "scm-4268-booking:v1-74d6ad42e6f5" with ID "sha256:6fac499236be7d85f9d6d24aabf441964e61d8dc8ac6ba0200edf8ad3fd4a8f9" not yet present on node "scm-4268-control-plane", loading...
+Image: "scm-4268-capacity:v1-74d6ad42e6f5" with ID "sha256:018331900d02876c25d2bf40c846000560cd6a55b765a10c6f0b23d20b1b7684" not yet present on node "scm-4268-control-plane", loading...
+namespace/scm-4268 created
+secret/booking-auth created
+service/capacity created
+deployment.apps/capacity created
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "capacity" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "capacity" rollout to finish: 0 of 1 updated replicas are available...
+deployment "capacity" successfully rolled out
+service/booking created
+deployment.apps/booking created
+Waiting for deployment "booking" rollout to finish: 0 of 1 updated replicas are available...
+deployment "booking" successfully rolled out
+deployment.apps/capacity restarted
+deployment.apps/booking restarted
+Waiting for deployment "capacity" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "capacity" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "capacity" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "capacity" rollout to finish: 0 of 1 updated replicas are available...
+deployment "capacity" successfully rolled out
+deployment "booking" successfully rolled out
+NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+booking-764f4676c6-tv8b6   1/1     Running   0          31s   10.244.0.7   scm-4268-control-plane   <none>           <none>
+capacity-6fd5579f6-5kqnx   1/1     Running   0          1s    10.244.0.8   scm-4268-control-plane   <none>           <none>
+Cluster integration
+curl: (7) Failed to connect to 127.0.0.1 port 18068 after 0 ms: Couldn't connect to server
+WS {'error': 'Expected subscribe and resource_id'}
+WS {'error': 'Unknown event'}
+WS {'event_type': 'subscribed', 'resource_id': '4268-R1', 'remaining': 4288}
+WS {'transaction_id': 'bfe401daaff94e8fa72ebe5e9c9a5027', 'resource_id': '4268-R1', 'event_type': 'created', 'remaining': 4287}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4287</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': 'bfe401daaff94e8fa72ebe5e9c9a5027', 'resource_id': '4268-R1', 'event_type': 'updated', 'remaining': 4285}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4285</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': 'bfe401daaff94e8fa72ebe5e9c9a5027', 'resource_id': '4268-R1', 'event_type': 'cancelled', 'remaining': 4288}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4288</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Invalid resource or request</faultstring></s:Fault></s:Body></s:Envelope>
+REST POST 201 GET 200 PUT 200 DELETE 204 | user PUT/DELETE 403 | invalid PUT 422
+deployment.apps/booking restarted
+Waiting for deployment "booking" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "booking" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "booking" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "booking" rollout to finish: 0 of 1 updated replicas are available...
+deployment "booking" successfully rolled out
+Booking pod replaced 8cf1daad-8481-4aef-809f-3d58898061cc -> a3e1e886-4b0b-4ccf-a411-d6cf63eff6f3
+NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+booking-bb9b9586-4szf8     1/1     Running   0          2s    10.244.0.9   scm-4268-control-plane   <none>           <none>
+capacity-6fd5579f6-5kqnx   1/1     Running   0          5s    10.244.0.8   scm-4268-control-plane   <none>           <none>
+curl: (7) Failed to connect to 127.0.0.1 port 18068 after 0 ms: Couldn't connect to server
+WS {'error': 'Expected subscribe and resource_id'}
+WS {'error': 'Unknown event'}
+WS {'event_type': 'subscribed', 'resource_id': '4268-R1', 'remaining': 4288}
+WS {'transaction_id': '92ed8d3763a64bb99a158f6c06ffd085', 'resource_id': '4268-R1', 'event_type': 'created', 'remaining': 4287}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4287</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': '92ed8d3763a64bb99a158f6c06ffd085', 'resource_id': '4268-R1', 'event_type': 'updated', 'remaining': 4285}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4285</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': '92ed8d3763a64bb99a158f6c06ffd085', 'resource_id': '4268-R1', 'event_type': 'cancelled', 'remaining': 4288}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4288</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Invalid resource or request</faultstring></s:Fault></s:Body></s:Envelope>
+REST POST 201 GET 200 PUT 200 DELETE 204 | user PUT/DELETE 403 | invalid PUT 422
+Pipeline passed
