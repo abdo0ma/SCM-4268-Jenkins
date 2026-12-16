@@ -5,7 +5,7 @@ export JENKINS_HOME="$(mktemp -d)"
 mkdir -p results "$JENKINS_HOME/init.groovy.d"
 cp ci/launch.groovy "$JENKINS_HOME/init.groovy.d/"
 image=jenkins/jenkins:lts-jdk21
-container=$(docker create "$image" jenkins-plugin-cli --plugins workflow-job workflow-cps workflow-basic-steps workflow-durable-task-step)
+container=$(docker create "$image" jenkins-plugin-cli --plugins pipeline-stage-step workflow-job workflow-cps workflow-basic-steps workflow-durable-task-step)
 cleanup() {
   if [[ -n ${server:-} ]]; then kill "$server" || true; fi
   docker rm -f "$container" >/dev/null
