@@ -1,17 +1,19 @@
-# SCM-4268 · Jenkins
+# Jenkins for SCM-4268
 
-Jenkins 2.580.3 · **SUCCESS** · 16 December 2026
+This repository runs the [event booking project](https://github.com/abdo0ma/SCM-4268) through Jenkins.
 
-[Successful run](https://github.com/abdo0ma/SCM-4268-Jenkins/actions/runs/49847336021) · [Jenkins console](evidence/jenkins.log) · [Archived deployment log](evidence/pipeline.log) · [Job result](evidence/result.txt)
+The [Jenkinsfile](Jenkinsfile) downloads [the version tested](https://github.com/abdo0ma/SCM-4268/commit/74d6ad42e6f52b916106c070b19e6c2fb8ca4e9c), runs four tests and builds both Docker images. It checks that bookings work in Docker Compose and Kubernetes, then replaces the booking pod and checks again.
 
-All four integration tests passed. The Docker Compose probe and both Kubernetes probes passed, including the check after the booking pod was replaced.
+## Build result
 
-The [Jenkinsfile](Jenkinsfile) checks out a pinned release of the [Events application](https://github.com/abdo0ma/SCM-4268), runs its integration tests, builds the two Docker images and tests them in Compose and Kubernetes. Jenkins archives the deployment log.
+**Passed on 16 December 2026** using Jenkins 2.580.3. All four tests passed, and bookings still worked after the pod replacement.
 
-[Build history](https://github.com/abdo0ma/SCM-4268-Jenkins/actions/workflows/jenkins.yml) · [Application revision](https://github.com/abdo0ma/SCM-4268/commit/74d6ad42e6f52b916106c070b19e6c2fb8ca4e9c)
+[Jenkins console](evidence/jenkins.log) · [Deployment log](evidence/pipeline.log) · [Full build](https://github.com/abdo0ma/SCM-4268-Jenkins/actions/runs/49847336021)
 
-## Reproduce
+## Run it again
 
-Select Jenkins Events build under Actions and choose Run workflow on main. The hosted runner provides a fresh Linux machine. The bootstrap extracts Jenkins LTS and Pipeline plugins from the official image, runs a disposable controller with HTTP disabled and schedules the SCM-4268 job. Jenkins executes the stages. The wrapper checks both the Jenkins result and the archived log. The controller and cluster disappear with the runner.
+1. Open [Jenkins Events build](https://github.com/abdo0ma/SCM-4268-Jenkins/actions/workflows/jenkins.yml).
+2. Click **Run workflow**, select **main** and start the run.
+3. Open the completed run and download **jenkins-evidence** for the logs.
 
-For an existing Jenkins installation, create a Pipeline job from this repository with script path Jenkinsfile and branch main. Use an isolated Linux agent with Git, Python 3.12, Bash, curl, Docker Compose v2, kind and kubectl. The job resets the dedicated scm-4268 cluster workloads. Never run the bootstrap on a shared controller.
+GitHub provides a temporary machine for each run. Jenkins runs the job, so you don't need to install it locally.
